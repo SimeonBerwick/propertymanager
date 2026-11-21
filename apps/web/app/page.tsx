@@ -60,7 +60,7 @@ export default async function HomePage() {
               approval, and send the invoice without the evening paperwork.
             </p>
             <ul>
-              <li>Versions for general service, generators, electricians, and HVAC</li>
+              <li>Versions for general service, electromechanical service (including generators), electricians, and HVAC</li>
               <li>Voice notes on the job</li>
               <li>Invoices and payments with no QuickBooks needed</li>
               <li>Built for owners who do the work themselves</li>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export const metadata = {
   title: 'Simeonware | Service Assistant for trade service companies',
-  description: 'Coming soon: schedule visits, do the work from your phone, get customer approval, invoice, and record payment. Versions for general service, generators, electricians, and HVAC. No QuickBooks needed.',
+  description: 'Coming soon: schedule visits, do the work from your phone, get customer approval, invoice, and record payment. Versions for general service, electromechanical service including generators, electricians, and HVAC. No QuickBooks needed.',
 }
 
 // Pre-launch page. Wording rules (Assistant pricing record, November 21, 2026): the $99 price always carries
@@ -26,7 +26,7 @@ export default function ServiceAssistantPage() {
             <a href="#founding-price" className="button buttonLarge">See the founding price</a>
           </div>
           <div className="trustLine">
-            <span>Versions for general service, generators, electricians, and HVAC</span>
+            <span>Versions for general service, electromechanical (including generators), electricians, and HVAC</span>
             <span>No QuickBooks needed</span>
             <span>Built for owners who do the work</span>
           </div>
@@ -56,7 +56,7 @@ export default function ServiceAssistantPage() {
         <div className="sectionIntro">
           <div className="eyebrow">Four trade versions at launch</div>
           <h2 id="trades-heading">Made for your trade, not a generic form.</h2>
-          <p>Choose one trade or several. Each work order keeps its own trade, so a company doing generator and electrical work gets the right steps on every job.</p>
+          <p>Choose one trade or several. Each work order keeps its own trade, so a company doing electromechanical and electrical work gets the right steps on every job.</p>
         </div>
         <div className="pricingGrid productChoiceGrid">
           <article className="pricingCard">
@@ -64,8 +64,8 @@ export default function ServiceAssistantPage() {
             <p>Service calls, repairs, and maintenance visits with the checks and records every job needs.</p>
           </article>
           <article className="pricingCard">
-            <h3>Generator and electromechanical</h3>
-            <p>Inspection, maintenance, and repair of standby generators, motors, and drives, with suggested checks and readings such as run hours, battery condition, and transfer switch tests.</p>
+            <h3>Electromechanical service</h3>
+            <p>Inspection, maintenance, and repair of generators, motors, pumps, and drives, with suggested checks and readings such as generator run hours, battery condition, transfer switch tests, and motor current.</p>
           </article>
           <article className="pricingCard">
             <h3>Electrician</h3>
@@ -102,7 +102,7 @@ export default function ServiceAssistantPage() {
             <p><strong>$99 a month for the first 12 months</strong>, then the then-current price, with advance notice before any change.</p>
             <ul>
               <li>Up to 5 users</li>
-              <li>General service, generator, electrician, and HVAC versions</li>
+              <li>General service, electromechanical, electrician, and HVAC versions</li>
               <li>Scheduling, visits, approvals, invoices, and payments</li>
               <li>100 AI receptionist minutes a month, once the receptionist is live</li>
             </ul>
