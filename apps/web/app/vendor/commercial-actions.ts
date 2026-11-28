@@ -76,10 +76,10 @@ export async function createVendorCommercialItemAction(
     .filter((item) => item.itemType !== 'bill_to_property_manager')
     .reduce((total, item) => total + item.amountCents, 0)
   const approvedTotalCents = approvedTenderBidCents + approvedCommercialTotalCents
-  const matchesApprovedTotal = effectiveItemType === 'bill_to_property_manager'
+  const withinApprovedTotal = effectiveItemType === 'bill_to_property_manager'
     && approvedTotalCents > 0
     && amountCents <= approvedTotalCents
-  const initialStatus = matchesApprovedTotal ? 'approved' : 'submitted'
+  const initialStatus = withinApprovedTotal ? 'approved' : 'submitted'
 
   let savedAttachment = await saveVendorAttachment(attachment)
 
@@ -128,10 +128,10 @@ export async function createVendorCommercialItemAction(
       success: true,
       message: noCharge
         ? 'No-charge service call submitted to the property manager.'
-        : matchesApprovedTotal
+        : withinApprovedTotal
           ? savedAttachment
-            ? 'Final invoice recorded with attachment. It matches the approved amount, so no extra approval is needed.'
-            : 'Final invoice recorded. It matches the approved amount, so no extra approval is needed.'
+            ? 'Final invoice recorded with attachment. It is within the approved amount, so no extra approval is needed.'
+            : 'Final invoice recorded. It is within the approved amount, so no extra approval is needed.'
           : savedAttachment
             ? 'Charge submitted with attachment.'
             : undefined,
@@ -185,7 +185,7 @@ export async function createVendorCommercialItemAction(
         return {
           error: null,
           success: true,
-          message: matchesApprovedTotal
+          message: withinApprovedTotal
             ? 'Final invoice recorded, but the attachment did not save. Send the PDF or photo again if the property manager needs it.'
             : 'Charge submitted, but the attachment did not save. Send the PDF or photo again if the property manager needs it.',
         }
