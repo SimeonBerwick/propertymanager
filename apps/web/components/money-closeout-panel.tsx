@@ -56,8 +56,7 @@ export function MoneyCloseoutPanel({
   approvedOverageCents,
   pendingVendorExtrasCents,
   vendorOutstandingCents,
-  postedVendorPaymentCents,
-  postedVendorPaymentBalanceCents,
+  postedVendorPaidCents,
   billingOpenBalanceCents,
   needsTenantChargeDocument,
   needsVendorPaymentDocument,
@@ -78,8 +77,7 @@ export function MoneyCloseoutPanel({
   approvedOverageCents: number
   pendingVendorExtrasCents: number
   vendorOutstandingCents: number
-  postedVendorPaymentCents: number
-  postedVendorPaymentBalanceCents: number
+  postedVendorPaidCents: number
   billingOpenBalanceCents: number
   needsTenantChargeDocument: boolean
   needsVendorPaymentDocument: boolean
@@ -225,7 +223,7 @@ export function MoneyCloseoutPanel({
         <div className="notice">Choose a vendor before creating invoices or payments for this request.</div>
       ) : null}
 
-      {(pendingVendorExtrasCents > 0 || approvedVendorExtrasCents > 0 || postedVendorPaymentBalanceCents > 0 || approvedBidCents > 0) ? (
+      {(pendingFinalInvoice || approvedFinalInvoice || pendingVendorExtrasCents > 0 || approvedVendorExtrasCents > 0 || vendorOutstandingCents > 0 || approvedBidCents > 0) ? (
         <details className="advancedDisclosure">
           <summary>Show vendor math</summary>
           <div className="detailFactsGrid" style={{ padding: 16 }}>
@@ -233,8 +231,8 @@ export function MoneyCloseoutPanel({
             <div><strong>{approvedFinalInvoice ? 'Final invoice' : 'Approved extras'}</strong><div className="muted">{formatMoney(approvedFinalInvoice?.amountCents ?? approvedVendorExtrasCents, currency)}</div></div>
             <div><strong>{pendingFinalInvoice ? 'Pending final invoice' : 'Pending extras'}</strong><div className="muted">{formatMoney(pendingFinalInvoice?.amountCents ?? pendingVendorExtrasCents, currency)}</div></div>
             <div><strong>If pending approved</strong><div className="muted">{formatMoney(vendorAmountIfPendingApprovedCents, currency)}</div></div>
-            <div><strong>Paid</strong><div className="muted">{formatMoney(postedVendorPaymentCents, currency)}</div></div>
-            <div><strong>Still open</strong><div className="muted">{formatMoney(postedVendorPaymentBalanceCents, currency)}</div></div>
+            <div><strong>Paid</strong><div className="muted">{formatMoney(postedVendorPaidCents, currency)}</div></div>
+            <div><strong>Still open</strong><div className="muted">{formatMoney(vendorOutstandingCents, currency)}</div></div>
             <div><strong>Over approved bid</strong><div className="muted">{formatMoney(approvedOverageCents, currency)}</div></div>
           </div>
         </details>

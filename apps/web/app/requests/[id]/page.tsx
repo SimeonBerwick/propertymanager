@@ -158,6 +158,7 @@ export default async function RequestDetailPage({ params, searchParams }: { para
   const vendorAmountIfPendingApprovedCents = pendingFinalInvoice ? pendingFinalInvoice.amountCents : vendorAmountOwedCents + pendingVendorExtrasCents
   const postedVendorPayments = data.billingDocuments.filter((doc) => doc.recipientType === 'vendor' && doc.status !== 'void')
   const postedVendorPaymentCents = postedVendorPayments.reduce((sum, doc) => sum + doc.totalCents, 0)
+  const postedVendorPaidCents = postedVendorPayments.reduce((sum, doc) => sum + doc.paidCents, 0)
   const postedVendorPaymentBalanceCents = postedVendorPayments.reduce((sum, doc) => sum + Math.max(doc.totalCents - doc.paidCents, 0), 0)
   const unpostedVendorOwedCents = Math.max(vendorAmountOwedCents - postedVendorPaymentCents, 0)
   const vendorOutstandingCents = postedVendorPaymentBalanceCents + unpostedVendorOwedCents
@@ -232,6 +233,7 @@ export default async function RequestDetailPage({ params, searchParams }: { para
   const needsVendorPaymentDocument = unpostedVendorOwedCents > 0
   const needsBillingDocument = needsTenantChargeDocument || needsVendorPaymentDocument
   const billingIsSettled = billingOpenBalanceCents === 0 && !needsBillingDocument && !vendorBillPending
+    && !pendingFinalInvoice && pendingVendorExtrasCents === 0
   const moneyAction = pendingVendorCommercialItems.length
     ? null
     : upfrontVendorPaymentDueCents > 0 && !isEffectivelyCompleted
@@ -821,8 +823,7 @@ export default async function RequestDetailPage({ params, searchParams }: { para
           approvedOverageCents={approvedOverageCents}
           pendingVendorExtrasCents={pendingVendorExtrasCents}
           vendorOutstandingCents={vendorOutstandingCents}
-          postedVendorPaymentCents={postedVendorPaymentCents}
-          postedVendorPaymentBalanceCents={postedVendorPaymentBalanceCents}
+          postedVendorPaidCents={postedVendorPaidCents}
           billingOpenBalanceCents={billingOpenBalanceCents}
           needsTenantChargeDocument={needsTenantChargeDocument}
           needsVendorPaymentDocument={needsVendorPaymentDocument}
